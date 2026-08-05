@@ -1,0 +1,108 @@
+@use "sass:map";
+@import "_variables";
+
+
+
+$border-radius-sm: 0.2rem;
+$border-radius: 0.25rem;
+$border-radius-lg: 0.3rem;
+
+$btn-padding-y: 0.625rem;
+$btn-padding-x: 1rem;
+$btn-font-size: 0.9375rem;
+$btn-font-weight: 600;
+$btn-line-height: 1.5;
+
+$min-contrast-ratio: 2.25;
+
+
+@import "bootstrap/scss/bootstrap";
+
+.list-group .list-group-item.active{
+    &:after{
+        position: absolute;
+        display: block;
+        content: ' ';
+        left: -1px;
+        top: -1px;
+        bottom: -1px;
+        width: 3px;
+        background: $list-group-active-indicator-color;
+    }
+} 
+
+.btn-secondary {
+    --bs-btn-color: #{$dark};
+    --bs-btn-bg: #{$btn-secondary-bg};
+    --bs-btn-border-color: #{$gray-400};
+
+    --bs-btn-hover-color: #{darken($dark, 8%)};
+    --bs-btn-hover-bg: #{darken($btn-secondary-bg, 8%)};
+    --bs-btn-hover-border-color: #{darken($gray-400, 8%)};
+
+    --bs-btn-active-color: #{darken($dark, 12%)};
+    --bs-btn-active-bg: #{darken($btn-secondary-bg, 12%)};
+    --bs-btn-active-border-color: #{darken($gray-400, 12%)};
+}
+
+
+
+.btn-sm {
+    --bs-btn-padding-y: 0.5rem;
+    --bs-btn-padding-x: 0.75rem;
+}
+
+.btn-lg {
+    --bs-btn-padding-y: 0.875rem;
+    --bs-btn-padding-x: 1.5rem;
+}
+
+$alerts: ("info": "\f129",
+    "warning": "\f12a",
+    "danger": "\f071",
+    "success": "\f00c"
+);
+
+
+@each $key,
+$icon in $alerts {
+    $color: map.get($theme-colors, $key);
+
+    .alert-#{$key} {
+        position: relative;
+        padding-left: 4rem;
+        line-height: 1.5;
+        border-width: 0;
+        &:before {
+            display: block;
+            position: absolute;
+            content: '';
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3rem;
+            z-index: 1;
+            border-top-left-radius: $border-radius;
+            border-bottom-left-radius: $border-radius;
+            background-color: $color;
+        }
+
+        &:after {
+            content: $icon;
+            color: var(--bs-#{$key}-bg-subtle);
+            display: block;
+            position: absolute;
+            font-weight: 900;
+            font-family: "Font Awesome 5 Free";
+            left: 0;
+            top: 50%;
+            font-size: 24px;
+            width: 3rem;
+            text-align: center;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+    }
+}
+
